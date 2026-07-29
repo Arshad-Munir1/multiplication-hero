@@ -1,0 +1,9 @@
+const knexLib = require('knex');
+const knexfile = require('../../knexfile');
+
+const environment = process.env.NODE_ENV || 'development';
+const knexConfig = knexfile[environment] || knexfile.development;
+
+const knex = knexLib(knexConfig);
+
+module.exports = knex;
